@@ -1,25 +1,31 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Github, Linkedin, Twitter, Mail } from "lucide-react";
+import { useState } from "react";
+
+
+
+import CodingStats from "./components/CodingStats";
+import ContactForm from "./components/ContactForm";
+import HeroCard from "./components/HeroCard";
+import ProjectCard from "./components/ProjectCard";
+import Skills from "./components/Skills";
 
 import data from "./utils/data";
 
-import CodingStats from "./components/CodingStats";
-import ProjectCard from "./components/ProjectCard";
-import Skills from "./components/Skills";
-import ContactForm from "./components/ContactForm";
+import { ArrowRight, Github, Linkedin, Twitter, Mail } from "lucide-react";
 
 export default function Home() {
   const [filter, setFilter] = useState("all");
   const [showAll, setShowAll] = useState(false);
 
+  // The homepage shows the curated set; the rest live on /projects
+  const homeProjects = data.projects.filter((p) => p.showOnHome !== false);
   const baseProjects =
     filter === "featured"
-      ? data.projects.filter((p) => p.featured)
-      : data.projects;
+      ? homeProjects.filter((p) => p.featured)
+      : homeProjects;
 
   const filteredProjects = showAll ? baseProjects : baseProjects.slice(0, 6);
 
@@ -40,13 +46,13 @@ export default function Home() {
           {/* Inspirational Subtitle Quote Overlay */}
           <div className="absolute inset-0 flex items-center justify-center px-4 sm:px-8">
             <p className="font-serif italic text-white/90 text-base sm:text-xl md:text-2xl tracking-wide leading-relaxed text-center max-w-3xl drop-shadow-md">
-              &quot; Giving up not in the blood sir, not in the blood&quot;
+              &ldquo;Giving up is not in the blood, sir. Not in the blood.&rdquo;
             </p>
           </div>
         </div>
 
         {/* Profile Avatar Header & Content Overlay */}
-        <div className="relative w-full max-w-5xl mx-auto px-4 sm:px-8">
+        <div className="relative w-full max-w-6xl mx-auto px-4 sm:px-8">
           {/* Floating Circular Avatar */}
           <div className="absolute -top-14 sm:-top-16 left-4 sm:left-8">
             <div className="relative w-[100px] h-[100px] sm:w-[125px] sm:h-[125px] rounded-full ring-4 ring-[#090d11] overflow-hidden bg-[#0e151b] shadow-2xl">
@@ -61,8 +67,9 @@ export default function Home() {
         </div>
 
         {/* Main Hero Bio Details */}
-        <div className="w-full max-w-5xl mx-auto px-4 sm:px-8 pt-16 sm:pt-14 relative z-10">
-          <div className="fade-in-up">
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-8 pt-16 sm:pt-14 relative z-10">
+          <div className="fade-in-up grid grid-cols-[minmax(0,1fr)_360px] items-center gap-24 md:grid-cols-1 md:gap-14">
+          <div className="min-w-0">
             {/* Status Pill Badge */}
             <div className="mb-4">
               {/* <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#10b981]/30 bg-[#10b981]/10 text-[#10b981] text-xs font-mono">
@@ -81,15 +88,15 @@ export default function Home() {
 
             {/* Subtitle bullet list */}
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-5 text-slate-400 text-sm sm:text-base font-mono">
-              <span>Full Stack Engineer</span>
+              <span>Software Engineer</span>
               <span>&bull;</span>
-              <span>Java & Spring boot</span>
+              <span>Java & Spring Boot</span>
               <span>&bull;</span>
               <span>Open-Source Contributor</span>
             </div>
 
             {/* Concise Bio */}
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
+            <p className="text-slate-300 text-base leading-relaxed max-w-[34rem] mb-8">
               {data.personal.bio}
             </p>
 
@@ -106,7 +113,6 @@ export default function Home() {
 
             {/* Social Icons Bar */}
             <div className="flex items-center gap-2">
-              <span className="text-slate-500 text-xs font-mono mr-2">Find me on &mdash;</span>
               {data.social?.github && (
                 <a
                   href={data.social.github}
@@ -129,6 +135,19 @@ export default function Home() {
                   <Linkedin className="w-4 h-4" />
                 </a>
               )}
+              {data.coding?.leetcode?.username && (
+                <a
+                  href={`https://leetcode.com/u/${data.coding.leetcode.username}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LeetCode"
+                  className="social-button"
+                >
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" />
+                  </svg>
+                </a>
+              )}
               {data.social?.twitter && (
                 <a
                   href={data.social.twitter}
@@ -148,6 +167,14 @@ export default function Home() {
                 <Mail className="w-4 h-4" />
               </a>
             </div>
+          </div>
+
+          {/* Right column: code card with live quick stats */}
+          <HeroCard
+            githubUser={data.coding?.github?.username}
+            leetcodeUser={data.coding?.leetcode?.username}
+            projectCount={data.projects.length}
+          />
           </div>
         </div>
       </section>
@@ -217,8 +244,8 @@ export default function Home() {
             href="/projects"
             className="inline-flex items-center gap-2 btn-outline"
           >
-            <span>View All Projects on GitHub</span>
-            <Github className="w-4 h-4" />
+            <span>View all {data.projects.length} projects</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>

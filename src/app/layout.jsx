@@ -1,10 +1,11 @@
 import "./globals.css";
 import { Space_Mono } from "next/font/google";
 
+import SiteFooter from "./components/SiteFooter";
+
 import { Analytics } from "@vercel/analytics/next";
 import PropTypes from "prop-types";
 
-import SiteFooter from "./components/SiteFooter";
 
 const spaceMono = Space_Mono({
   subsets: ["latin"],
@@ -15,7 +16,7 @@ const spaceMono = Space_Mono({
 export const metadata = {
   title: "Portfolio | Sandeep Vashishtha",
   description:
-    "Sandeep Vashishtha - Full Stack Developer and Open Source Contributor",
+    "Sandeep Vashishtha - Software Engineer and Open Source Contributor",
 };
 
 export default function RootLayout({ children }) {

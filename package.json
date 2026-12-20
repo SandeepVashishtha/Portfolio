@@ -9,7 +9,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^1.5.0",
@@ -41,6 +42,7 @@
     "eslint-plugin-react": "^7.33.2",
     "eslint-plugin-react-hooks": "^4.6.0",
     "husky": "^8.0.3",
+    "playwright-core": "^1.66.1",
     "prettier-plugin-tailwindcss": "^0.5.4",
     "typescript": "^6.0.3"
   },

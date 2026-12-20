@@ -1,8 +1,8 @@
 const data = {
   personal: {
     name: "Sandeep Vashishtha",
-    title: "Full Stack Developer · Open Source Contributor · CS Graduate",
-    bio: "Computer Science graduate focused on Java, Spring Boot, React.js, and cloud technologies. Built scalable full-stack applications and contributed 300+ merged pull requests to open-source projects.",
+    title: "Software Engineer · Open Source Contributor · CS Graduate",
+    bio: "Software Engineer building production platforms end to end — Spring Boot microservices on Java 21, Next.js and TypeScript frontends, PostgreSQL and MongoDB data layers, deployed on AWS with Docker. Contributed 300+ merged pull requests to open-source projects.",
     email: "sandeepvashishtha@outlook.in",
     github: "SandeepVashishtha",
     avatar: "/profile.jpg",
@@ -19,7 +19,7 @@ const data = {
   },
   about: {
     description:
-      "I am a Full Stack Developer and CS graduate focused on engineering high-performance, scalable web systems with Java, Spring Boot, and React. With extensive hands-on experience in RESTful APIs, database optimization, and cloud deployments, I bring robust software engineering practices to every project. I am also an active open-source contributor with 250+ merged PRs and GSSoC Project Admin experience.",
+      "I'm a Software Engineer and Computer Science graduate who builds production platforms end to end. Most of my work sits on Java 21 and Spring Boot on the backend, with Next.js, React and TypeScript on the frontend, backed by PostgreSQL or MongoDB and deployed with Docker on AWS or Azure.\n\nI care about software that holds up after launch: secure authentication, clean data models, real tests, and interfaces people enjoy using. Outside of work I'm active in open source, where I've merged hundreds of pull requests and served as a Project Admin for GirlScript Summer of Code in 2025 and 2026.",
   },
   skills: [
     {
@@ -57,7 +57,8 @@ const data = {
   ],
 projects: [
   {
-    name: "Patent IPR Management Platform",
+    name: "Patent IPR Platform",
+    subtitle: "Intellectual property filing & management",
     repo: "https://github.com/SandeepVashishtha/Patent-IPR",
     url: "https://patent-ipr-version-3.vercel.app",
     image: "/patent-ipr.png",
@@ -76,8 +77,10 @@ projects: [
     featured: true,
   },
   {
-    name: "Eventra - Full Stack Event Management System",
+    name: "Eventra",
+    subtitle: "Full-stack event management system",
     repo: "https://github.com/SandeepVashishtha/Eventra",
+    showRepoStats: true, // live GitHub stars and forks on the card
     url: "https://eventra.sandeepvashishtha.in/",
     image: "/eventra.png",
     description:
@@ -95,7 +98,8 @@ projects: [
     featured: true,
   },
   {
-  name: "AI-Powered Recruitment & Talent Intelligence Platform",
+  name: "AI Recruitment Platform",
+  subtitle: "Job portal & talent intelligence",
   repo: "https://github.com/SandeepVashishtha/AI-Powered-Recruitment-Talent-Intelligence-Platform",
   url: "https://ai-powered-recruitment-talent-intel.vercel.app/",
   image: "/job-portal.png",
@@ -123,6 +127,7 @@ projects: [
 },
   {
     name: "Team Task Manager",
+    subtitle: "Team collaboration & project tracking",
     repo: "https://github.com/SandeepVashishtha/Team-Task-Manager",
     url: "https://team-task-manager-sable.vercel.app/",
     image: "/team-task-manager.png",
@@ -142,10 +147,11 @@ projects: [
       "Vercel"
     ],
     status: "active",
-    featured: true,
+    featured: false,
   },
   {
     name: "DiagramCraft",
+    subtitle: "Mermaid.js diagram editor",
     repo: "https://github.com/SandeepVashishtha/DiagramCraft",
     url: "https://diagram-craft-eight.vercel.app/",
     image: "/diagram-craft.png",
@@ -160,7 +166,86 @@ projects: [
       "html-to-image"
     ],
     status: "active",
-    featured: true,
+    featured: false,
+  },
+  // ---- Shown on /projects only (showOnHome: false) ----
+  {
+    name: "HOS Trip Planner",
+    subtitle: "FMCSA-compliant route & driver log planner",
+    repo: "https://github.com/SandeepVashishtha/HOS-Trip-Planner",
+    url: "https://hos-trip-planner-khaki.vercel.app",
+    image: "/hos-trip-planner.png",
+    description:
+      "Commercial route planner that enforces US FMCSA Hours-of-Service rules (49 CFR Part 395): 11-hour driving and 14-hour duty limits, 30-minute breaks, 10-hour rests, fuel stops, and 70-hour/8-day cycle tracking with 34-hour restarts. Generates official 24-hour ELD/RODS daily log sheets on canvas with multi-page PDF export.",
+    tech: ["React 19", "Vite", "Django", "Django REST Framework", "Python", "Leaflet", "HTML5 Canvas", "jsPDF", "Swagger", "Azure"],
+    status: "active",
+    featured: false,
+    showOnHome: false,
+  },
+  {
+    name: "Lenny Growth Assistant",
+    subtitle: "Grounded AI copilot for product & growth advice",
+    repo: "https://github.com/SandeepVashishtha/The-Lenny-Growth-Assistant",
+    screenshotUrl: "https://github.com/SandeepVashishtha/The-Lenny-Growth-Assistant",
+    image: "/lenny-growth-assistant.png",
+    description:
+      "AI copilot grounded in Lenny's Podcast transcripts, with inline timestamped citations on every claim. Uses hybrid retrieval (vector similarity + BM25 fused with Reciprocal Rank Fusion), routes between local Ollama models and Claude / GPT-4o, and renders live artifacts like ROI calculators and PRD templates in a side panel.",
+    tech: ["Python", "FastAPI", "Next.js", "PostgreSQL", "RAG", "Ollama", "Docker"],
+    status: "active",
+    featured: false,
+    showOnHome: false,
+  },
+  {
+    name: "TypeRush",
+    subtitle: "Arcade typing racer on HTML5 Canvas",
+    repo: "https://github.com/SandeepVashishtha/TypeRush",
+    url: "https://typerush-ruby-ten.vercel.app",
+    image: "/typerush.png",
+    description:
+      "Browser typing-racing game where your typing drives the car: a 60 FPS canvas engine with parallax tracks, nitro combos, and four adaptive AI opponents from 32 to 115 WPM. Sound effects are synthesized live with the Web Audio API, and personal records persist locally.",
+    tech: ["Next.js", "React", "HTML5 Canvas", "Web Audio API", "Tailwind CSS"],
+    status: "active",
+    featured: false,
+    showOnHome: false,
+  },
+  {
+    name: "LaTeX Resume Builder",
+    subtitle: "Write resumes in LaTeX with live preview",
+    repo: "https://github.com/SandeepVashishtha/LaTeX-Resume-Builder",
+    url: "https://latex-resume-builder.vercel.app",
+    image: "/latex-resume-builder.png",
+    description:
+      "Fully client-side resume builder with two modes: a LaTeX code editor and a visual form builder that stay in sync. Includes ATS-friendly templates, real-time preview with KaTeX, A4/Letter paper sizes, and one-click PDF or .tex export with local autosave.",
+    tech: ["Next.js", "KaTeX", "jsPDF", "html2canvas", "Tailwind CSS"],
+    status: "active",
+    featured: false,
+    showOnHome: false,
+  },
+  {
+    name: "AlgoVisualizer",
+    subtitle: "Interactive algorithm & data structure visualizer",
+    repo: "https://github.com/SandeepVashishtha/AlgoVisualizer",
+    url: "https://algo-visualizer-cyan.vercel.app",
+    image: "/algo-visualizer.png",
+    description:
+      "Interactive platform for learning data structures and algorithms through animation. Step through sorting and searching techniques, change the input, and watch each comparison and swap happen.",
+    tech: ["React", "JavaScript", "CSS"],
+    status: "active",
+    featured: false,
+    showOnHome: false,
+  },
+  {
+    name: "Code Editor",
+    subtitle: "In-browser JavaScript editor on Monaco",
+    repo: "https://github.com/SandeepVashishtha/Code-Editor",
+    url: "https://code-editor-pi-two.vercel.app/",
+    image: "/code-editor.png",
+    description:
+      "Custom code editor built on Monaco, the engine behind VS Code. Write JavaScript with syntax highlighting and IntelliSense-style editing, then run it directly in the browser and see the output.",
+    tech: ["React", "Monaco Editor", "JavaScript"],
+    status: "active",
+    featured: false,
+    showOnHome: false,
   },
 ],
 };

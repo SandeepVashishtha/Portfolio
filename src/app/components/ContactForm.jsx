@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Github, Linkedin, Twitter, Send, CheckCircle2 } from "lucide-react";
+
 import data from "../utils/data";
+
+import { Mail, Github, Linkedin, Twitter, Send, CheckCircle2 } from "lucide-react";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({

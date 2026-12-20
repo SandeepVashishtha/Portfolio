@@ -1,9 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { Github, Twitter, Menu, X, Linkedin } from "lucide-react";
+import { useState } from "react";
+
 import data from "../utils/data";
+
+import { Github, Twitter, Menu, X, Linkedin } from "lucide-react";
+
 
 export default function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);

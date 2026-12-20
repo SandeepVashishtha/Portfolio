@@ -1,14 +1,20 @@
-export async function getLeetCodeStats(username) {
-  try {
-    const response = await fetch(`/api/leetcode/${encodeURIComponent(username)}`);
+// One request per username per page load, shared by every component that asks
+const cache = new Map();
 
-    if (!response.ok) {
-      throw new Error("Failed to fetch stats");
-    }
+export function getLeetCodeStats(username) {
+  if (cache.has(username)) return cache.get(username);
 
-    return await response.json();
-  } catch (error) {
-    console.error("Error fetching LeetCode stats:", error);
-    throw error;
-  }
+  const request = fetch(`/api/leetcode/${encodeURIComponent(username)}`)
+    .then((response) => {
+      if (!response.ok) throw new Error("Failed to fetch stats");
+      return response.json();
+    })
+    .catch((error) => {
+      cache.delete(username); // let a later call retry
+      console.error("Error fetching LeetCode stats:", error);
+      throw error;
+    });
+
+  cache.set(username, request);
+  return request;
 }

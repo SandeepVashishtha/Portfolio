@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect } from "react";
+
 import data from "../utils/data";
 
 // Inline SVG Icons to avoid external package dependencies
@@ -95,7 +97,7 @@ export default function SiteFooter() {
     },
     {
       name: "LEETCODE",
-      url: `https://leetcode.com/${data?.coding?.leetcode?.username || "sandeepvashishtha"}`,
+      url: `https://leetcode.com/u/${data?.coding?.leetcode?.username || "sandeepvashishtha"}`,
       Icon: CodeIcon,
     },
     {
@@ -144,6 +146,20 @@ export default function SiteFooter() {
 
         {/* Separator Line */}
         <div className="w-full border-t border-white/[0.04]" />
+
+        {/* Site pages */}
+        <nav aria-label="Site pages" className="flex items-center justify-center gap-6 tracking-widest font-bold text-slate-300">
+          {[
+            { href: "/", label: "HOME" },
+            { href: "/projects", label: "PROJECTS" },
+            { href: "/about", label: "ABOUT" },
+            { href: "/#contact", label: "CONTACT" },
+          ].map((l) => (
+            <Link key={l.href} href={l.href} className="hover:text-[#00f2fe] transition-colors">
+              {l.label}
+            </Link>
+          ))}
+        </nav>
 
         {/* Bottom Row: Centered Copyright */}
         <div className="text-center tracking-widest text-slate-500 uppercase text-[10px]">
