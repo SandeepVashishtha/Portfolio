@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 
-const STATS_BASE = "https://github-readme-stats.shion.dev/api";
+// Tried in order; the first one that responds with a parsable SVG wins.
+const STATS_BASES = [
+  "https://github-readme-stats.vercel.app/api",
+  "https://github-readme-stats.shion.dev/api",
+];
 
 async function fetchWithTimeout(url, options = {}, timeoutMs = 9000) {
   const controller = new AbortController();
@@ -35,12 +39,75 @@ function parseStatsSvg(svgText) {
 
   return {
     totalStars: extract("Total Stars Earned"),
-    totalCommits: extract("Total Commits"),
+    totalCommits: extract("Total Commits(?:\\s*\\(last year\\))?"),
     totalPRs: extract("Total PRs"),
     totalIssues: extract("Total Issues"),
     contributedTo: extract("Contributed to \\(last year\\)"),
     rank,
   };
+}
+
+/** Try each readme-stats instance until one returns parsable stats */
+async function fetchStatsFromSvg(username) {
+  const query =
+    "?username=" + encodeURIComponent(username) + "&include_all_commits=true&count_private=true";
+  for (const base of STATS_BASES) {
+    try {
+      const res = await fetchWithTimeout(
+        base + query,
+        { headers: { "User-Agent": "Portfolio/1.0", Accept: "image/svg+xml,*/*" } },
+        8000
+      );
+      if (!res.ok) continue;
+      const stats = parseStatsSvg(await res.text());
+      if (stats) return stats;
+    } catch {
+      // try the next instance
+    }
+  }
+  return null;
+}
+
+/** Last resort: build the stats straight from the public GitHub API */
+async function fetchStatsFromGitHubApi(username) {
+  const headers = { "User-Agent": "Portfolio/1.0", Accept: "application/vnd.github+json" };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = "Bearer " + process.env.GITHUB_TOKEN;
+  const api = "https://api.github.com";
+  const user = encodeURIComponent(username);
+
+  async function count(path) {
+    try {
+      const res = await fetchWithTimeout(api + path, { headers });
+      if (!res.ok) return 0;
+      return (await res.json())?.total_count ?? 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  async function stars() {
+    try {
+      const res = await fetchWithTimeout(
+        api + "/users/" + user + "/repos?per_page=100&type=owner",
+        { headers }
+      );
+      if (!res.ok) return 0;
+      const repos = await res.json();
+      return repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+    } catch {
+      return 0;
+    }
+  }
+
+  const [totalStars, totalCommits, totalPRs, totalIssues] = await Promise.all([
+    stars(),
+    count("/search/commits?per_page=1&q=author:" + user),
+    count("/search/issues?per_page=1&q=type:pr+author:" + user),
+    count("/search/issues?per_page=1&q=type:issue+author:" + user),
+  ]);
+
+  if (!totalStars && !totalCommits && !totalPRs && !totalIssues) return null;
+  return { totalStars, totalCommits, totalPRs, totalIssues, contributedTo: null, rank: null };
 }
 
 /** Fetch the heatmap data from the public contributions API */
@@ -74,30 +141,35 @@ export async function GET(request, { params }) {
   }
 
   try {
-    // Fetch stats SVG and heatmap in parallel
-    const [svgRes, heatmap] = await Promise.all([
-      fetchWithTimeout(
-        `${STATS_BASE}?username=${encodeURIComponent(username)}&include_all_commits=true&count_private=true`,
-        { headers: { "User-Agent": "Portfolio/1.0", Accept: "image/svg+xml,*/*" } }
-      ),
+    // Fetch stats and heatmap in parallel
+    const [svgStats, heatmap] = await Promise.all([
+      fetchStatsFromSvg(username),
       fetchHeatmap(username),
     ]);
 
-    if (!svgRes.ok) throw new Error("Stats SVG fetch failed: " + svgRes.status);
+    const stats = svgStats ?? (await fetchStatsFromGitHubApi(username));
 
-    const svgText = await svgRes.text();
-    const stats = parseStatsSvg(svgText);
+    if (!stats && heatmap.days.length === 0) {
+      throw new Error("All GitHub stats sources are unavailable");
+    }
 
-    if (!stats) throw new Error("Failed to parse stats SVG");
+    const safe = stats ?? {
+      totalStars: null,
+      totalCommits: null,
+      totalPRs: null,
+      totalIssues: null,
+      contributedTo: null,
+      rank: null,
+    };
 
     const data = {
       username,
-      totalStars: stats.totalStars,
-      totalCommits: stats.totalCommits,
-      totalPRs: stats.totalPRs,
-      totalIssues: stats.totalIssues,
-      contributedTo: stats.contributedTo,
-      rank: stats.rank,
+      totalStars: safe.totalStars,
+      totalCommits: safe.totalCommits,
+      totalPRs: safe.totalPRs,
+      totalIssues: safe.totalIssues,
+      contributedTo: safe.contributedTo,
+      rank: safe.rank,
       // Keep these for backwards compat / heatmap
       totalContributions: heatmap.totalContributions,
       totalReviews: 0,
